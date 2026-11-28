@@ -313,7 +313,6 @@ FfxDofTileClass FfxDofPrepareTile(FfxUInt32x2 id, FfxUInt32x2 halfImageSize, out
 	FfxFloat32 tileRad = max(dilatedCoc.x, dilatedCoc.y);
 
 	// check if copying the tile is good enough
-#ifndef _FFX_COMPILER_FXC
 #if FFX_HLSL
 	if (WaveActiveAllTrue(tileRad < 0.5))
 #elif FFX_GLSL
@@ -325,7 +324,6 @@ FfxDofTileClass FfxDofPrepareTile(FfxUInt32x2 id, FfxUInt32x2 halfImageSize, out
 		tileClass.colorOnly = false;
 		return tileClass;
 	}
-#endif
 
 	FfxFloat32 idealRingCount = // kernel radius in pixels -> one sample per pixel
 #if FFX_HLSL
