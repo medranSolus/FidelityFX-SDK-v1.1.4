@@ -338,6 +338,7 @@ void FfxDofSwizQuad(inout FfxUInt32x2 a, inout FfxUInt32x2 b, inout FfxUInt32x2 
 	// using WaveReadLaneAt. Second, swap values between registers.
 
 	// This only works for lane counts >= 32, do nothing otherwise for compatibility
+#ifndef FFX_DOF_OPTION_NO_QUAD_SWIZ
 #if FFX_HLSL
 	if (WaveGetLaneCount() < 32) return;
 
@@ -383,6 +384,7 @@ void FfxDofSwizQuad(inout FfxUInt32x2 a, inout FfxUInt32x2 b, inout FfxUInt32x2 
 		b = d;
 		d = tmp;
 	}
+#endif
 }
 
 #if FFX_HALF
